@@ -1,0 +1,340 @@
+:root {
+  --primary: #0a3d62;
+  --primary-dark: #063352;
+  --secondary: #1e6091;
+  --accent: #ff6b6b;
+  --light: #f5f7fa;
+  --gray: #8a97a6;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --danger: #ff4757;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  color: #333;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 40px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.navbar h2 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* ========== POPUP (MODAL) ========== */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.popup-card {
+  background: white;
+  padding: 40px 35px;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 25px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.popup-card h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+/* ========== FORM STYLES ========== */
+.popup-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.popup-card input {
+  width: 100%;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 2px solid #e0e6ef;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background: #f8fafc;
+}
+
+.popup-card input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
+}
+
+/* ========== BUTTONS ========== */
+.buttons-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.buttons-row button {
+  flex: 1;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#loginBtn {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+}
+
+#loginBtn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(10, 61, 98, 0.3);
+}
+
+#createBtn {
+  background: #f1f5f9;
+  color: var(--primary);
+  border: 2px solid #e0e6ef;
+}
+
+#createBtn:hover {
+  background: #e2e8f0;
+  transform: translateY(-3px);
+}
+
+/* ========== ERROR MESSAGE ========== */
+.error-msg {
+  color: var(--danger);
+  text-align: center;
+  margin-top: 15px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ========== ATTENDANCE PAGE ========== */
+.page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 120px 20px 40px;
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.card h1 {
+  color: var(--primary);
+  font-size: 32px;
+  margin-bottom: 30px;
+  text-align: center;
+  border-bottom: 3px solid var(--primary);
+  padding-bottom: 15px;
+}
+
+/* ========== ATTENDANCE FORM ========== */
+#attendanceForm label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+#attendanceForm input {
+  width: 100%;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 2px solid #e0e6ef;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background: #f8fafc;
+}
+
+#attendanceForm input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
+}
+
+#attendanceForm button[type="submit"] {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+#attendanceForm button[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(10, 61, 98, 0.3);
+}
+
+/* ========== LOCATION STATUS ========== */
+.muted {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: -10px;
+  margin-bottom: 20px;
+  padding: 10px;
+  background: #f1f5f9;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* ========== MESSAGE POPUP ========== */
+#messagePopup .popup-card {
+  text-align: center;
+}
+
+#messagePopup .popup-card p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: var(--primary);
+  line-height: 1.6;
+}
+
+#messagePopup .popup-card button {
+  padding: 14px 30px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#messagePopup .popup-card button:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+}
+
+/* ========== UTILITY CLASSES ========== */
+.hidden {
+  display: none !important;
+}
+
+.active {
+  display: flex;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+  
+  .navbar h2 {
+    font-size: 22px;
+  }
+  
+  .popup-card {
+    padding: 30px 25px;
+  }
+  
+  .card {
+    padding: 30px 25px;
+  }
+  
+  .card h1 {
+    font-size: 26px;
+  }
+  
+  .buttons-row {
+    flex-direction: column;
+  }
+  
+  .buttons-row button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar h2 {
+    font-size: 20px;
+  }
+  
+  .popup-card {
+    padding: 25px 20px;
+  }
+  
+  .card {
+    padding: 25px 20px;
+  }
+  
+  .card h1 {
+    font-size: 24px;
+  }
+  
+  #attendanceForm input,
+  .popup-card input {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+}

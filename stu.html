@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Dashboard - Smart Attendance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/stu.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h2><i class="fas fa-graduation-cap"></i> Assiut University of Technology</h2>
+  <div class="nav-actions">
+    <button id="themeToggle" class="nav-btn"><i class="fas fa-moon"></i></button>
+    <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="card">
+    <h1><i class="fas fa-clipboard-check"></i> Student Attendance Form</h1>
+    
+    <div id="studentInfo" class="student-info">
+      <p><strong><i class="fas fa-user"></i> Name:</strong> <span id="studentName"></span></p>
+      <p><strong><i class="fas fa-id-card"></i> ID:</strong> <span id="studentIdDisplay"></span></p>
+      <p><strong><i class="fas fa-users"></i> Group:</strong> <span id="studentGroup"></span></p>
+    </div>
+    
+    <form id="attendanceForm">
+      <label><i class="fas fa-qrcode"></i> Lecture Code</label>
+      <input type="text" id="lectureCode" placeholder="Enter 6-digit lecture code" required>
+      
+      <label><i class="fas fa-map-marker-alt"></i> Your Location</label>
+      <p class="muted" id="locationStatus">
+        <i class="fas fa-sync-alt fa-spin"></i> Getting location...
+      </p>
+      
+      <button type="submit" id="submitBtn">
+        <i class="fas fa-paper-plane"></i> Submit Attendance
+      </button>
+    </form>
+    
+    <div id="recentAttendance" class="recent-attendance">
+      <h3>Recent Attendance History</h3>
+      <div id="historyList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="messagePopup" class="popup hidden">
+  <div class="popup-card">
+    <div id="messageIcon" class="message-icon"></div>
+    <p id="messageText"></p>
+    <button id="closeMsg"><i class="fas fa-times"></i> Close</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/stu.js') }}"></script>
+</body>
+</html>

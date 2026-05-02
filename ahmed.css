@@ -1,0 +1,333 @@
+:root {
+  --primary: #0a3d62;
+  --primary-dark: #063352;
+  --secondary: #1e6091;
+  --accent: #ff6b6b;
+  --light: #f5f7fa;
+  --gray: #8a97a6;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --danger: #ff4757;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 40px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative;
+  width: 100%;
+}
+
+.university-name {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+/* ========== WELCOME CARD ========== */
+.welcome-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 80px);
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-card h1 {
+  color: var(--primary);
+  font-size: 42px;
+  margin-bottom: 50px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 20px;
+}
+
+.welcome-card h1:after {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 4px;
+  background: var(--primary);
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+/* ========== PANELS CONTAINER ========== */
+.panel-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+/* ========== CARD PANELS ========== */
+.card.panel {
+  background: white;
+  width: 300px;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.card.panel:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  z-index: 2;
+}
+
+.card.panel:hover {
+  transform: translateY(-15px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+.card.panel h2 {
+  color: var(--primary);
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.card.panel p {
+  color: var(--gray);
+  line-height: 1.6;
+  margin-bottom: 25px;
+  font-size: 16px;
+}
+
+/* ========== BUTTONS ========== */
+.open-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-decoration: none;
+  min-width: 150px;
+}
+
+.open-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(10, 61, 98, 0.3);
+}
+
+/* ========== POPUPS ========== */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.popup.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup-card {
+  background: white;
+  padding: 40px 35px;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 25px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.popup-card h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 28px;
+  color: var(--primary);
+}
+
+/* ========== FORM STYLES ========== */
+.popup-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.popup-card input {
+  width: 100%;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 2px solid #e0e6ef;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background: #f8fafc;
+}
+
+.popup-card input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
+}
+
+/* ========== BUTTONS IN POPUP ========== */
+.popup-card button {
+  width: 100%;
+  padding: 16px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.popup-card button:not(.close) {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+}
+
+.popup-card button:not(.close):hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(10, 61, 98, 0.3);
+}
+
+.popup-card .close {
+  background: #f1f5f9;
+  color: var(--primary);
+  border: 2px solid #e0e6ef;
+}
+
+.popup-card .close:hover {
+  background: #e2e8f0;
+  transform: translateY(-3px);
+}
+
+/* ========== DOCTOR CHOICE POPUP SPECIFIC ========== */
+#doctorChoicePopup .popup-card {
+  text-align: center;
+}
+
+#doctorChoicePopup .popup-card button {
+  margin-bottom: 15px;
+}
+
+#doctorChoicePopup .popup-card button:last-child {
+  margin-bottom: 0;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 992px) {
+  .welcome-card h1 {
+    font-size: 36px;
+  }
+  
+  .panel-container {
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+  }
+  
+  .university-name {
+    font-size: 24px;
+  }
+  
+  .welcome-card h1 {
+    font-size: 32px;
+    margin-bottom: 40px;
+  }
+  
+  .card.panel {
+    width: 100%;
+    max-width: 350px;
+  }
+  
+  .popup-card {
+    padding: 30px 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .university-name {
+    font-size: 20px;
+  }
+  
+  .welcome-card h1 {
+    font-size: 28px;
+  }
+  
+  .card.panel h2 {
+    font-size: 24px;
+  }
+  
+  .popup-card {
+    padding: 25px 20px;
+  }
+  
+  .popup-card input,
+  .popup-card button {
+    padding: 14px;
+    font-size: 15px;
+  }
+}

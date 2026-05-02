@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Attendance - Home</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <h2 class="university-name">
+    <i class="fas fa-graduation-cap"></i> Assiut University of Technology
+  </h2>
+  <button id="themeToggle" class="theme-btn">
+    <i class="fas fa-moon"></i>
+  </button>
+</nav>
+
+<div class="welcome-card">
+  <h1>Welcome to Smart Attendance System</h1>
+  <div class="panel-container">
+    <div class="card panel" id="studentPanel">
+      <h2><i class="fas fa-user-graduate"></i> Student</h2>
+      <p>Register and track your attendance with our smart system</p>
+      <button class="open-btn" data-target="studentLoginPopup">
+        <i class="fas fa-sign-in-alt"></i> Student Portal
+      </button>
+    </div>
+    <div class="card panel" id="doctorPanel">
+      <h2><i class="fas fa-chalkboard-teacher"></i> Doctor</h2>
+      <p>Create account or login to manage attendance</p>
+      <button class="open-btn" data-target="doctorChoicePopup">
+        <i class="fas fa-sign-in-alt"></i> Faculty Portal
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="popup" id="studentLoginPopup">
+  <div class="popup-card">
+    <h3><i class="fas fa-sign-in-alt"></i> Student Login</h3>
+    <div id="studentLoginError" class="error-msg" style="display:none"></div>
+    <label><i class="fas fa-id-card"></i> Student ID</label>
+    <input type="text" id="studentLoginID" placeholder="Enter 7-digit ID">
+    <label><i class="fas fa-lock"></i> Password</label>
+    <input type="password" id="studentLoginPass" placeholder="Password">
+    <button id="studentLoginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <button class="close" id="closeStudentLogin"><i class="fas fa-times"></i> Cancel</button>
+    <hr style="margin: 15px 0">
+    <p style="text-align: center; color: var(--gray);">New student? <a href="#" id="showStudentRegister">Register here</a></p>
+  </div>
+</div>
+
+<div class="popup" id="studentRegisterPopup">
+  <div class="popup-card">
+    <h3><i class="fas fa-user-plus"></i> Student Registration</h3>
+    <div id="studentRegError" class="error-msg" style="display:none"></div>
+    <label><i class="fas fa-user"></i> Name (Optional)</label>
+    <input type="text" id="studentRegName" placeholder="Your Name">
+    <label><i class="fas fa-id-card"></i> Student ID</label>
+    <input type="text" id="studentRegID" placeholder="Enter 7-digit ID">
+    <label><i class="fas fa-lock"></i> Password</label>
+    <input type="password" id="studentRegPass" placeholder="Password">
+    <label><i class="fas fa-users"></i> Group</label>
+    <input type="text" id="studentRegGroup" placeholder="Your Group (e.g., 1, 2, 3, 4)">
+    <button id="studentRegBtn"><i class="fas fa-user-plus"></i> Register</button>
+    <button class="close" id="closeStudentReg"><i class="fas fa-times"></i> Cancel</button>
+    <hr style="margin: 15px 0">
+    <p style="text-align: center; color: var(--gray);">Already have account? <a href="#" id="showStudentLogin">Login here</a></p>
+  </div>
+</div>
+
+<div class="popup" id="doctorChoicePopup">
+  <div class="popup-card">
+    <h3><i class="fas fa-chalkboard-teacher"></i> Faculty Portal</h3>
+    <button id="createDoctorBtn"><i class="fas fa-user-plus"></i> Create Account</button>
+    <button id="loginDoctorBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <button class="close" id="closeDoctorChoice"><i class="fas fa-times"></i> Cancel</button>
+  </div>
+</div>
+
+<div class="popup" id="doctorRegisterPopup">
+  <div class="popup-card">
+    <h3><i class="fas fa-user-md"></i> Create Doctor Account</h3>
+    <div id="doctorRegError" class="error-msg" style="display:none"></div>
+    <label><i class="fas fa-user"></i> Name</label>
+    <input type="text" id="docRegName" placeholder="Your Name">
+    <label><i class="fas fa-envelope"></i> Email</label>
+    <input type="email" id="docRegEmail" placeholder="Your Email">
+    <label><i class="fas fa-key"></i> Password</label>
+    <input type="password" id="docRegPass" placeholder="Password">
+    <button id="doctorRegBtn"><i class="fas fa-user-plus"></i> Register</button>
+    <button class="close" id="closeDoctorReg"><i class="fas fa-times"></i> Cancel</button>
+  </div>
+</div>
+
+<div class="popup" id="doctorLoginPopup">
+  <div class="popup-card">
+    <h3><i class="fas fa-sign-in-alt"></i> Doctor Login</h3>
+    <div id="doctorLoginError" class="error-msg" style="display:none"></div>
+    <label><i class="fas fa-envelope"></i> Email</label>
+    <input type="email" id="doctorLoginEmail" placeholder="Email">
+    <label><i class="fas fa-key"></i> Password</label>
+    <input type="password" id="doctorLoginPass" placeholder="Password">
+    <button id="doctorLoginBtn"><i class="fas fa-sign-in-alt"></i> Login</button>
+    <button class="close" id="closeDoctorLogin"><i class="fas fa-times"></i> Cancel</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

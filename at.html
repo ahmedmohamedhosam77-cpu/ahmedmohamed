@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance Records - Smart Attendance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/at.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<div class="container">
+  <h2><i class="fas fa-clipboard-list"></i> Attendance Records</h2>
+  
+  <div id="lectureInfo" class="lecture-info">
+    <p><strong>Lecture:</strong> <span id="lectureName"></span></p>
+    <p><strong>Code:</strong> <span id="lectureCode"></span></p>
+  </div>
+  
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" id="searchInput" placeholder="Search by name, ID or group..." autocomplete="off">
+      <button class="clear-search" id="clearSearch" style="display: none;">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="search-stats">
+      <span id="visibleCount">0</span> / <span id="totalCount">0</span> records
+    </div>
+  </div>
+  
+  <div class="table-container">
+    <table id="attendanceTable">
+      <thead>
+        <tr>
+          <th><i class="fas fa-user"></i> Student Name</th>
+          <th><i class="fas fa-id-card"></i> University ID</th>
+          <th><i class="fas fa-calendar"></i> Date & Time</th>
+          <th><i class="fas fa-users"></i> Group</th>
+          <th><i class="fas fa-circle"></i> Status</th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    
+    <div id="noDataMessage" class="no-data" style="display: none;">
+      <i class="fas fa-clipboard"></i>
+      <h3>No Attendance Records Yet</h3>
+      <p>No students have registered for this lecture</p>
+    </div>
+  </div>
+  
+  <div class="back-container">
+    <a href="/doc" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/at.js') }}"></script>
+</body>
+</html>

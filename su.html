@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Summary Reports - Smart Attendance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/su.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <h2><i class="fas fa-graduation-cap"></i> Assiut University of Technology</h2>
+  </div>
+  <div class="nav-right">
+    <a href="/doc" class="nav-link"><i class="fas fa-chalkboard-teacher"></i> Dashboard</a>
+    <a href="/at" class="nav-link"><i class="fas fa-clipboard-list"></i> Records</a>
+    <button id="themeToggle" class="nav-btn"><i class="fas fa-moon"></i></button>
+    <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</nav>
+
+<div class="container">
+  <h1>Attendance Summary</h1>
+  
+  <div class="stats-grid">
+    <div class="stat-card">
+      <i class="fas fa-user-graduate"></i>
+      <div class="stat-value" id="totalStudents">0</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-chalkboard"></i>
+      <div class="stat-value" id="totalLectures">0</div>
+      <div class="stat-label">Total Lectures</div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-check-circle"></i>
+      <div class="stat-value" id="totalAttendance">0</div>
+      <div class="stat-label">Total Attendance Records</div>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-users"></i>
+      <div class="stat-value" id="totalGroups">0</div>
+      <div class="stat-label">Groups</div>
+    </div>
+  </div>
+  
+  <div class="groups-section">
+    <h2>Groups</h2>
+    <div id="groupsContainer" class="groups-container"></div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/su.js') }}"></script>
+</body>
+</html>

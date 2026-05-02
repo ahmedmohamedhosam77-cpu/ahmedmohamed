@@ -1,0 +1,571 @@
+:root {
+  --primary: #0a3d62;
+  --primary-dark: #063352;
+  --secondary: #1e6091;
+  --accent: #ff6b6b;
+  --light: #f5f7fa;
+  --gray: #8a97a6;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --danger: #ff4757;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  color: #333;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.nav-left h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+/* ========== NAV RIGHT ========== */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* ========== NAV LINKS ========== */
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ========== NAV BUTTONS ========== */
+.nav-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+#logoutBtn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 10px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#logoutBtn:hover {
+  background: #ff4757;
+  transform: translateY(-2px);
+}
+
+/* ========== SEATING MENU ========== */
+.seating-menu {
+  position: absolute;
+  top: 70px;
+  right: 40px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  padding: 15px 0;
+  min-width: 250px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.seating-menu.hidden {
+  display: none;
+}
+
+.menu-item {
+  background: none;
+  border: none;
+  padding: 15px 25px;
+  text-align: left;
+  font-size: 16px;
+  color: var(--primary);
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.menu-item:hover {
+  background: #f1f5f9;
+  padding-left: 30px;
+}
+
+.menu-item i {
+  width: 20px;
+  color: var(--secondary);
+}
+
+/* ========== PAGE CONTENT ========== */
+.page {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 140px);
+}
+
+/* ========== CARD ========== */
+.card {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.card:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  z-index: 2;
+}
+
+.card h1 {
+  color: var(--primary);
+  font-size: 36px;
+  margin-bottom: 30px;
+  text-align: center;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--primary);
+}
+
+/* ========== FORM ========== */
+#doctorForm label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+#doctorForm input {
+  width: 100%;
+  padding: 16px 18px;
+  margin-bottom: 20px;
+  border: 2px solid #e0e6ef;
+  border-radius: 12px;
+  font-size: 16px;
+  transition: all 0.3s;
+  background: #f8fafc;
+}
+
+#doctorForm input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(10, 61, 98, 0.1);
+}
+
+#doctorForm input:disabled {
+  background: #f1f5f9;
+  color: #666;
+  cursor: not-allowed;
+}
+
+/* ========== DURATION ROW ========== */
+.duration-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.duration-row > div {
+  flex: 1;
+}
+
+.duration-row input {
+  text-align: center;
+}
+
+/* ========== LOCATION STATUS ========== */
+.muted {
+  font-size: 14px;
+  color: var(--gray);
+  margin-top: -10px;
+  margin-bottom: 20px;
+  padding: 12px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  border-left: 4px solid var(--primary);
+}
+
+/* ========== PRIMARY BUTTON ========== */
+button.primary {
+  width: 100%;
+  padding: 18px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 10px;
+}
+
+button.primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(10, 61, 98, 0.3);
+}
+
+/* ========== MESSAGE ========== */
+#message {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  font-weight: 600;
+  display: none;
+}
+
+#message.success {
+  display: block;
+  background: #e3f7ef;
+  color: #0a8f5e;
+  border: 1px solid #b8e6d0;
+}
+
+#message.error {
+  display: block;
+  background: #ffeaea;
+  color: #d63031;
+  border: 1px solid #ffc9c9;
+}
+
+/* ========== POPUP ========== */
+.popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 3000;
+}
+
+.popup.hidden {
+  display: none;
+}
+
+.popup-card {
+  background: white;
+  padding: 40px;
+  width: 100%;
+  max-width: 450px;
+  border-radius: 25px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.popup-card h2 {
+  color: var(--primary);
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+#popupCode {
+  font-size: 48px;
+  font-weight: bold;
+  color: var(--primary);
+  margin: 25px 0;
+  padding: 20px;
+  background: #f1f5f9;
+  border-radius: 15px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 5px;
+}
+
+#closePopup {
+  width: 100%;
+  padding: 16px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#closePopup:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(10, 61, 98, 0.3);
+}
+
+/* ========== MODAL ========== */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 4000;
+}
+
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  padding: 35px;
+  border-radius: 25px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.4s ease;
+}
+
+.modal h3 {
+  color: var(--primary);
+  font-size: 24px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal .row {
+  margin-bottom: 20px;
+}
+
+.modal input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid #e0e6ef;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #f8fafc;
+}
+
+.modal .actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.modal .actions button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-secondary {
+  background: #f1f5f9;
+  color: var(--primary);
+  border: 2px solid #e0e6ef;
+}
+
+.btn-secondary:hover {
+  background: #e2e8f0;
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(to right, var(--secondary), #2a75c2);
+  transform: translateY(-2px);
+}
+
+/* ========== DARK MODE ========== */
+.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%) !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .navbar {
+  background: linear-gradient(to right, #0d1b2a, #1b263b) !important;
+}
+
+.dark-mode .card,
+.dark-mode .popup-card,
+.dark-mode .modal,
+.dark-mode .seating-menu {
+  background: #1e293b !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode input,
+.dark-mode #doctorForm input {
+  background: #2d3748 !important;
+  border-color: #4a5568 !important;
+  color: #e0e0e0 !important;
+}
+
+.dark-mode .muted {
+  background: #2d3748 !important;
+  color: #cbd5e0 !important;
+}
+
+.dark-mode .menu-item {
+  color: #93c5fd !important;
+}
+
+.dark-mode .menu-item:hover {
+  background: #374151 !important;
+}
+
+.dark-mode .nav-link,
+.dark-mode .nav-btn {
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 15px 20px;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .nav-right {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .nav-link,
+  .nav-btn,
+  #logoutBtn {
+    padding: 8px 15px;
+    font-size: 14px;
+  }
+  
+  .card {
+    padding: 30px 25px;
+  }
+  
+  .card h1 {
+    font-size: 28px;
+  }
+  
+  .duration-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .seating-menu {
+    right: 20px;
+    top: 120px;
+    min-width: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 12px 15px;
+  }
+  
+  .nav-left h2 {
+    font-size: 18px;
+  }
+  
+  .card {
+    padding: 25px 20px;
+  }
+  
+  .card h1 {
+    font-size: 24px;
+  }
+  
+  #doctorForm input,
+  .modal input,
+  .popup-card input {
+    padding: 14px;
+    font-size: 15px;
+  }
+  
+  button.primary,
+  #closePopup,
+  .modal .actions button {
+    padding: 14px;
+    font-size: 15px;
+  }
+  
+  #popupCode {
+    font-size: 36px;
+    padding: 15px;
+  }
+}

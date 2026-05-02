@@ -1,0 +1,613 @@
+:root {
+  --primary: #0a3d62;
+  --primary-dark: #063352;
+  --secondary: #1e6091;
+  --accent: #ff6b6b;
+  --light: #f5f7fa;
+  --gray: #8a97a6;
+  --success: #00b894;
+  --warning: #fdcb6e;
+  --danger: #ff4757;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  min-height: 100vh;
+  color: #333;
+  padding: 10px;
+}
+
+/* ========== CONTAINER ========== */
+.container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 5px;
+}
+
+/* ========== HEADER ========== */
+h2 {
+  text-align: center;
+  color: var(--primary);
+  font-size: 22px; /* أصغر للهاتف */
+  margin: 10px 0 5px 0;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--primary);
+  position: relative;
+}
+
+h2:after {
+  content: '';
+  position: absolute;
+  width: 60px; /* أصغر */
+  height: 3px;
+  background: var(--primary);
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+h2 i {
+  font-size: 20px;
+  margin-right: 8px;
+}
+
+/* ========== COUNTDOWN ========== */
+.countdown {
+  text-align: center;
+  font-size: 18px; /* أصغر */
+  font-weight: 600;
+  color: var(--primary);
+  margin: 10px 0 15px 0;
+  padding: 12px;
+  background: rgba(10, 61, 98, 0.08);
+  border-radius: 10px;
+  border-left: 4px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ========== TABLE CONTAINER ========== */
+.table-container {
+  background: white;
+  border-radius: 12px;
+  overflow-x: auto; /* مهم للهاتف - سكرول أفقي */
+  -webkit-overflow-scrolling: touch; /* سكرول سلس على iOS */
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  position: relative;
+  min-height: 300px;
+}
+
+.table-container:before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  z-index: 2;
+}
+
+/* ========== TABLE ========== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px; /* أصغر */
+  min-width: 700px; /* الحد الأدنى للعرض */
+}
+
+thead {
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+th {
+  padding: 12px 8px; /* أصغر */
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px; /* أصغر */
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+th:first-child {
+  border-top-left-radius: 8px;
+  padding-left: 12px;
+}
+
+th:last-child {
+  border-top-right-radius: 8px;
+  padding-right: 12px;
+}
+
+th i {
+  font-size: 12px;
+  margin-right: 5px;
+}
+
+tbody tr {
+  transition: all 0.2s;
+  border-bottom: 1px solid #eee;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+tbody tr:hover {
+  background: #f0f7ff;
+}
+
+td {
+  padding: 10px 8px; /* أصغر */
+  color: #444;
+  font-weight: 500;
+  font-size: 13px; /* أصغر */
+  vertical-align: middle;
+}
+
+td:first-child {
+  padding-left: 12px;
+}
+
+td:last-child {
+  padding-right: 12px;
+}
+
+/* ========== STATUS BADGES ========== */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px; /* أصغر */
+  border-radius: 12px;
+  font-size: 12px; /* أصغر */
+  font-weight: 600;
+  text-align: center;
+  min-width: 65px;
+}
+
+.status-present {
+  background: #e3f7ef;
+  color: #0a8f5e;
+}
+
+.status-late {
+  background: #fff8e6;
+  color: #e67e22;
+}
+
+.status-absent {
+  background: #ffeaea;
+  color: #d63031;
+}
+
+/* ========== NO DATA MESSAGE ========== */
+.no-data {
+  text-align: center;
+  padding: 40px 15px;
+  color: var(--gray);
+  font-size: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.no-data i {
+  font-size: 40px;
+  margin-bottom: 15px;
+  color: #d0d7e2;
+}
+
+.no-data h3 {
+  color: var(--primary);
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.no-data p {
+  font-size: 14px;
+  max-width: 280px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ========== BACK BUTTON ========== */
+.back-container {
+  text-align: center;
+  margin-top: 20px;
+  margin-bottom: 30px;
+  padding: 0 10px;
+}
+
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 25px;
+  background: linear-gradient(to right, var(--primary), var(--secondary));
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  width: 100%;
+  max-width: 300px;
+  box-shadow: 0 4px 12px rgba(10, 61, 98, 0.15);
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(10, 61, 98, 0.25);
+}
+
+.back-btn i {
+  font-size: 14px;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+/* هواتف صغيرة جداً (أقل من 400px) */
+@media (max-width: 400px) {
+  body {
+    padding: 8px;
+  }
+  
+  h2 {
+    font-size: 20px;
+  }
+  
+  .countdown {
+    font-size: 16px;
+    padding: 10px;
+  }
+  
+  table {
+    font-size: 12px;
+    min-width: 650px;
+  }
+  
+  th, td {
+    padding: 8px 6px;
+  }
+  
+  .status-badge {
+    padding: 3px 8px;
+    font-size: 11px;
+    min-width: 60px;
+  }
+  
+  .no-data {
+    padding: 30px 12px;
+  }
+  
+  .no-data h3 {
+    font-size: 16px;
+  }
+  
+  .no-data p {
+    font-size: 13px;
+  }
+  
+  .back-btn {
+    padding: 12px 20px;
+    font-size: 14px;
+  }
+}
+
+/* أجهزة لوحية وصغيرة (768px فما فوق) */
+@media (min-width: 768px) {
+  body {
+    padding: 20px;
+  }
+  
+  .container {
+    padding: 15px;
+  }
+  
+  h2 {
+    font-size: 28px;
+  }
+  
+  .countdown {
+    font-size: 22px;
+    padding: 15px;
+  }
+  
+  table {
+    font-size: 14px;
+  }
+  
+  th, td {
+    padding: 14px 12px;
+  }
+  
+  .back-btn {
+    width: auto;
+    padding: 15px 35px;
+  }
+}
+
+/* ديسكتوب (1024px فما فوق) */
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+  }
+  
+  h2 {
+    font-size: 32px;
+  }
+  
+  .countdown {
+    font-size: 24px;
+    padding: 18px;
+  }
+  
+  table {
+    font-size: 15px;
+    min-width: auto; /* إزالة الحد الأدنى للعرض على الديسكتوب */
+  }
+  
+  .table-container {
+    overflow-x: hidden; /* إخفاء السكرول على الديسكتوب */
+  }
+}
+
+/* ========== DARK MODE ========== */
+body.dark-mode {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #e0e0e0;
+}
+
+body.dark-mode h2 {
+  color: #93c5fd;
+}
+
+body.dark-mode .countdown {
+  background: rgba(147, 197, 253, 0.1);
+  color: #93c5fd;
+  border-left-color: #93c5fd;
+}
+
+body.dark-mode .table-container {
+  background: #1e293b;
+}
+
+body.dark-mode thead {
+  background: linear-gradient(to right, #0d1b2a, #1b263b);
+}
+
+body.dark-mode tbody tr {
+  border-bottom-color: #374151;
+}
+
+body.dark-mode tbody tr:nth-child(even) {
+  background-color: #1f2937;
+}
+
+body.dark-mode tbody tr:hover {
+  background: #374151;
+}
+
+body.dark-mode td {
+  color: #cbd5e0;
+}
+
+body.dark-mode .no-data {
+  color: #94a3b8;
+}
+
+body.dark-mode .back-btn {
+  background: linear-gradient(to right, #0d1b2a, #1b263b);
+}
+
+/* ========== TOUCH FRIENDLY ========== */
+@media (hover: none) and (pointer: coarse) {
+  /* تحسينات للشاشات التي تعمل باللمس */
+  .back-btn:active {
+    transform: scale(0.98);
+    background: var(--primary-dark);
+  }
+  
+  tbody tr:active {
+    background: #e6f0ff;
+  }
+  
+  body.dark-mode tbody tr:active {
+    background: #2d3748;
+  }
+  
+  /* زيادة مساحة اللمس */
+  th, td {
+    min-height: 44px; /* الحد الأدنى لمساحة اللمس */
+  }
+  
+  .status-badge {
+    min-height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========== SEARCH CONTAINER ========== */
+.search-container {
+  margin: 15px 0 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .search-container {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .search-box {
+    max-width: 400px;
+  }
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 45px 14px 45px;
+  border: 2px solid #e0e7ef;
+  border-radius: 30px;
+  font-size: 15px;
+  background: white;
+  transition: all 0.3s;
+  outline: none;
+  color: #333;
+}
+
+.search-box input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(10, 61, 98, 0.1);
+}
+
+.search-box .search-icon {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.search-box .clear-search {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--gray);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.search-box .clear-search:hover {
+  color: var(--danger);
+  background: rgba(255, 71, 87, 0.1);
+}
+
+.search-stats {
+  font-size: 14px;
+  color: var(--gray);
+  background: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  display: inline-block;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .search-stats {
+    text-align: right;
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+  }
+}
+
+.search-stats span {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 16px;
+}
+
+/* ========== HIGHLIGHT SEARCH TERM ========== */
+.highlight {
+  background-color: #fff3bf;
+  color: #e67700;
+  font-weight: 600;
+  padding: 2px 0;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+body.dark-mode .highlight {
+  background-color: #5f3b00;
+  color: #ffd966;
+}
+
+/* ========== NO SEARCH RESULTS ========== */
+#noSearchResults {
+  min-height: 250px;
+}
+
+#noSearchResults i {
+  font-size: 45px;
+  color: #cbd5e0;
+  margin-bottom: 15px;
+}
+
+/* ========== TOUCH FRIENDLY ADJUSTMENTS ========== */
+@media (hover: none) and (pointer: coarse) {
+  .search-box input {
+    padding: 16px 50px 16px 50px;
+    font-size: 16px; /* منع التكبير التلقائي على iOS */
+  }
+  
+  .clear-search {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

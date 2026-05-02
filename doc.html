@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doctor Dashboard - Smart Attendance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/doc.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-left">
+    <h2><i class="fas fa-graduation-cap"></i> Assiut University of Technology</h2>
+  </div>
+  <div class="nav-right">
+    <a href="/su" class="nav-link"><i class="fas fa-chart-bar"></i> Summary</a>
+    <a href="/at" class="nav-link"><i class="fas fa-clipboard-list"></i> Attendance Records</a>
+    <button id="themeToggle" class="nav-btn"><i class="fas fa-moon"></i></button>
+    <button id="logoutBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="card">
+    <h1><i class="fas fa-chalkboard-teacher"></i> Doctor Dashboard</h1>
+    
+    <div id="doctorInfo" class="doctor-info">
+      <p><strong>Welcome,</strong> <span id="doctorName"></span></p>
+    </div>
+
+    <form id="doctorForm">
+      <label><i class="fas fa-book"></i> Lecture Name</label>
+      <input type="text" id="lectureName" placeholder="Enter lecture name" required />
+
+      <label><i class="fas fa-qrcode"></i> Lecture Code</label>
+      <input type="text" id="lectureCode" placeholder="Auto-generated" disabled />
+
+      <label><i class="fas fa-clock"></i> Lecture Duration</label>
+      <div class="duration-row">
+        <div>
+          <input type="number" id="hours" min="0" max="5" placeholder="Hours" />
+        </div>
+        <div>
+          <input type="number" id="minutes" min="0" max="59" placeholder="Minutes" />
+        </div>
+      </div>
+
+      <label><i class="fas fa-map-marker-alt"></i> Your Location</label>
+      <p class="muted" id="locationStatus">
+        <i class="fas fa-sync-alt fa-spin"></i> Getting location...
+      </p>
+
+      <button class="primary" type="submit" id="startLectureBtn">
+        <i class="fas fa-play-circle"></i> Start Lecture
+      </button>
+      
+      <button class="secondary" type="button" id="endLectureBtn" style="display:none;">
+        <i class="fas fa-stop-circle"></i> End Lecture
+      </button>
+      
+      <div id="message"></div>
+    </form>
+    
+    <div id="activeLectureInfo" class="active-lecture" style="display:none;">
+      <h3>Active Lecture</h3>
+      <div id="countdown" class="countdown"></div>
+    </div>
+  </div>
+</div>
+
+<div id="popup" class="popup hidden">
+  <div class="popup-card">
+    <h2><i class="fas fa-qrcode"></i> Lecture Started!</h2>
+    <div id="popupCode" class="popup-code"></div>
+    <p>Share this code with students to mark attendance</p>
+    <button id="closePopup"><i class="fas fa-times"></i> Close</button>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/doc.js') }}"></script>
+</body>
+</html>
